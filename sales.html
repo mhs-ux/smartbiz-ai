@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+<h3>Sales</h3>
+
+<form method="POST" class="row g-2 mb-4">
+    <div class="col">
+        <select class="form-control" name="product_id">
+            {% for p in products %}
+            <option value="{{ p[0] }}">{{ p[1] }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="col">
+        <input class="form-control" type="number" name="quantity" placeholder="Quantity" required>
+    </div>
+
+    <div class="col">
+        <select class="form-control" name="paid">
+            <option value="1">Paid</option>
+            <option value="0">Credit</option>
+        </select>
+    </div>
+
+    <div class="col">
+        <button class="btn btn-success">Add Sale</button>
+    </div>
+</form>
+
+<table class="table table-bordered">
+<tr><th>ID</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th></tr>
+
+{% for s in sales %}
+<tr>
+<td>{{ s[0] }}</td>
+<td>{{ s[1] }}</td>
+<td>{{ s[2] }}</td>
+<td>{{ s[3] }}</td>
+<td>
+    {% if s[4] == 1 %}
+    <span class="badge bg-success">Paid</span>
+    {% else %}
+    <span class="badge bg-danger">Credit</span>
+    {% endif %}
+</td>
+</tr>
+{% endfor %}
+
+</table>
+
+<a href="/" class="btn btn-secondary">Back</a>
+
+</div>
+
+</body>
+</html>
